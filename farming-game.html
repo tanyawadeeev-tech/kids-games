@@ -1,0 +1,618 @@
+<title>สวนผักน้อย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #5BBAE4;
+    --sky-deep: #3A9BC7;
+    --grass: #7CB342;
+    --grass-deep: #558B2F;
+    --soil: #D4A574;
+    --soil-dark: #A67C52;
+    --soil-line: #8D6E4C;
+    --sun: #FFE066;
+    --cream: #FFF9E6;
+    --card: #FFFFFF;
+    --money: #F57C00;
+    --money-bg: #FFF3E0;
+    --score: #7B1FA2;
+    --score-bg: #F3E5F5;
+    --ink: #3E2723;
+    --ink-soft: #6D4C41;
+    --good: #43A047;
+    --warn: #E53935;
+    --shadow: 0 8px 24px rgba(62, 39, 35, 0.12);
+    --radius: 20px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #9AD9F0 0%, transparent 55%),
+      linear-gradient(180deg, var(--sky) 0%, #A8E063 42%, var(--grass) 100%);
+    background-attachment: fixed;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  h1, h2, .logo {
+    font-family: "Fredoka", "Nunito", system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .header {
+    width: min(560px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1.6rem, 5vw, 2.2rem);
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(62, 39, 35, 0.18);
+    letter-spacing: 0.02em;
+  }
+
+  .logo span { font-size: 1.15em; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.1)); }
+
+  .hud {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .stat {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px 16px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .stat-money .stat-icon { background: var(--money-bg); }
+  .stat-score .stat-icon { background: var(--score-bg); }
+
+  .stat-meta { display: flex; flex-direction: column; min-width: 0; }
+  .stat-label {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .stat-value {
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .stat-money .stat-value { color: var(--money); }
+  .stat-score .stat-value { color: var(--score); }
+
+  .panel {
+    width: min(560px, 100%);
+    background: var(--cream);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .panel-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seeds {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .seed-btn {
+    appearance: none;
+    border: 3px solid transparent;
+    background: var(--card);
+    border-radius: 16px;
+    padding: 12px 8px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    box-shadow: 0 3px 0 rgba(62, 39, 35, 0.08);
+    transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+    font-family: inherit;
+    color: inherit;
+  }
+
+  .seed-btn:hover { transform: translateY(-2px); }
+  .seed-btn:active { transform: translateY(1px); box-shadow: none; }
+  .seed-btn:focus-visible {
+    outline: 3px solid var(--sky-deep);
+    outline-offset: 2px;
+  }
+  .seed-btn.selected {
+    border-color: var(--grass);
+    background: #F1F8E9;
+    box-shadow: 0 0 0 3px rgba(124, 179, 66, 0.25);
+  }
+  .seed-btn.cant-afford { opacity: 0.55; }
+
+  .seed-emoji { font-size: 1.8rem; line-height: 1; }
+  .seed-name { font-weight: 800; font-size: 0.9rem; }
+  .seed-price {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--money);
+    font-variant-numeric: tabular-nums;
+  }
+  .seed-time {
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+  }
+
+  .farm-wrap {
+    background: linear-gradient(180deg, #9CCC65 0%, var(--grass) 100%);
+    border-radius: 18px;
+    padding: 14px;
+    border: 4px solid var(--grass-deep);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,0.25);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .plot {
+    aspect-ratio: 1;
+    border: none;
+    border-radius: 14px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(255,255,255,0.18), transparent 45%),
+      linear-gradient(160deg, var(--soil) 0%, var(--soil-dark) 100%);
+    box-shadow:
+      inset 0 -4px 0 var(--soil-line),
+      0 3px 0 rgba(62, 39, 35, 0.15);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+    padding: 0;
+    transition: transform 0.1s ease, filter 0.15s ease;
+  }
+
+  .plot:hover { filter: brightness(1.06); }
+  .plot:active { transform: scale(0.96); }
+  .plot:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .plot.empty::after {
+    content: "+";
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.6rem;
+    color: rgba(62, 39, 35, 0.28);
+    font-weight: 700;
+  }
+
+  .plant {
+    font-size: clamp(1.6rem, 8vw, 2.4rem);
+    line-height: 1;
+    filter: drop-shadow(0 2px 0 rgba(0,0,0,0.12));
+    animation: pop-in 0.28s ease;
+    pointer-events: none;
+  }
+
+  .plot.ready {
+    box-shadow:
+      inset 0 -4px 0 var(--soil-line),
+      0 0 0 3px var(--sun),
+      0 3px 0 rgba(62, 39, 35, 0.15);
+    animation: ready-pulse 1.4s ease-in-out infinite;
+  }
+
+  .progress {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    height: 6px;
+    background: rgba(62, 39, 35, 0.25);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #AED581, #FFF176);
+    border-radius: inherit;
+    transition: width 0.15s linear;
+  }
+
+  .toast-area {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: min(320px, calc(100% - 32px));
+    pointer-events: none;
+  }
+
+  .toast {
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-weight: 800;
+    font-size: 0.92rem;
+    box-shadow: var(--shadow);
+    text-align: center;
+    animation: toast-in 0.25s ease;
+  }
+
+  .toast.good { border-left: 5px solid var(--good); }
+  .toast.bad { border-left: 5px solid var(--warn); }
+
+  .hint {
+    text-align: center;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--ink-soft);
+    min-height: 1.3em;
+  }
+
+  .footer-note {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: rgba(62, 39, 35, 0.55);
+    text-align: center;
+  }
+
+  @keyframes pop-in {
+    from { transform: scale(0.4); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  @keyframes ready-pulse {
+    0%, 100% { filter: brightness(1); }
+    50% { filter: brightness(1.1); }
+  }
+
+  @keyframes toast-in {
+    from { transform: translateY(-8px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .plant, .toast, .plot.ready { animation: none; }
+    .seed-btn, .plot, .progress > i { transition: none; }
+  }
+
+  @media (max-width: 380px) {
+    .seeds { grid-template-columns: 1fr; }
+    .grid { gap: 8px; }
+  }
+</style>
+
+<div class="toast-area" id="toasts" aria-live="polite"></div>
+
+<header class="header">
+  <div class="logo"><span>🌻</span> สวนผักน้อย <span>🌻</span></div>
+  <div class="hud">
+    <div class="stat stat-money">
+      <div class="stat-icon" aria-hidden="true">💰</div>
+      <div class="stat-meta">
+        <span class="stat-label">เงิน</span>
+        <span class="stat-value" id="money">100</span>
+      </div>
+    </div>
+    <div class="stat stat-score">
+      <div class="stat-icon" aria-hidden="true">🧺</div>
+      <div class="stat-meta">
+        <span class="stat-label">เก็บเกี่ยว</span>
+        <span class="stat-value" id="harvested">0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="panel">
+  <div class="panel-title">🌱 เลือกเมล็ดที่จะปลูก</div>
+  <div class="seeds" id="seeds" role="listbox" aria-label="ชนิดเมล็ดพันธุ์"></div>
+  <p class="hint" id="hint">เลือกเมล็ด แล้วคลิกช่องดินว่างเพื่อปลูก</p>
+  <div class="farm-wrap">
+    <div class="grid" id="grid" role="grid" aria-label="แปลงปลูก 4 คูณ 4"></div>
+  </div>
+</main>
+
+<p class="footer-note">คลิกช่องว่างเพื่อปลูก · รอให้โต · คลิกอีกครั้งเพื่อเก็บเกี่ยว</p>
+
+<script>
+  const CROPS = {
+    carrot: {
+      id: "carrot",
+      name: "แครอท",
+      emoji: "🥕",
+      seedCost: 10,
+      sellPrice: 25,
+      growMs: 5000,
+    },
+    tomato: {
+      id: "tomato",
+      name: "มะเขือเทศ",
+      emoji: "🍅",
+      seedCost: 20,
+      sellPrice: 50,
+      growMs: 8000,
+    },
+    corn: {
+      id: "corn",
+      name: "ข้าวโพด",
+      emoji: "🌽",
+      seedCost: 35,
+      sellPrice: 90,
+      growMs: 12000,
+    },
+  };
+
+  const STAGE = {
+    EMPTY: "empty",
+    SEED: "seed",
+    SPROUT: "sprout",
+    READY: "ready",
+  };
+
+  const STAGE_EMOJI = {
+    seed: "🌱",
+    sprout: "🌿",
+  };
+
+  const GRID_SIZE = 16;
+  const START_MONEY = 100;
+
+  const state = {
+    money: START_MONEY,
+    harvested: 0,
+    selected: "carrot",
+    plots: Array.from({ length: GRID_SIZE }, () => ({
+      stage: STAGE.EMPTY,
+      cropId: null,
+      plantedAt: 0,
+    })),
+  };
+
+  const els = {
+    money: document.getElementById("money"),
+    harvested: document.getElementById("harvested"),
+    seeds: document.getElementById("seeds"),
+    grid: document.getElementById("grid"),
+    hint: document.getElementById("hint"),
+    toasts: document.getElementById("toasts"),
+  };
+
+  function formatBaht(n) {
+    return n.toLocaleString("th-TH") + " ฿";
+  }
+
+  function toast(msg, kind) {
+    const el = document.createElement("div");
+    el.className = "toast " + (kind || "good");
+    el.textContent = msg;
+    els.toasts.appendChild(el);
+    setTimeout(() => el.remove(), 1800);
+  }
+
+  function canAfford(cropId) {
+    return state.money >= CROPS[cropId].seedCost;
+  }
+
+  function renderHUD() {
+    els.money.textContent = formatBaht(state.money);
+    els.harvested.textContent = state.harvested;
+  }
+
+  function renderSeeds() {
+    els.seeds.innerHTML = "";
+    Object.values(CROPS).forEach((crop) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "seed-btn";
+      btn.setAttribute("role", "option");
+      btn.setAttribute("aria-selected", String(state.selected === crop.id));
+      if (state.selected === crop.id) btn.classList.add("selected");
+      if (!canAfford(crop.id)) btn.classList.add("cant-afford");
+      btn.innerHTML =
+        '<span class="seed-emoji" aria-hidden="true">' + crop.emoji + "</span>" +
+        '<span class="seed-name">' + crop.name + "</span>" +
+        '<span class="seed-price">เมล็ด ' + crop.seedCost + " ฿</span>" +
+        '<span class="seed-time">โต ' + (crop.growMs / 1000) + " วินาที · ขาย " + crop.sellPrice + " ฿</span>";
+      btn.addEventListener("click", () => {
+        state.selected = crop.id;
+        updateHint();
+        renderSeeds();
+      });
+      els.seeds.appendChild(btn);
+    });
+  }
+
+  function growthProgress(plot, now) {
+    if (!plot.cropId || plot.stage === STAGE.EMPTY) return 0;
+    const total = CROPS[plot.cropId].growMs;
+    return Math.min(1, (now - plot.plantedAt) / total);
+  }
+
+  function syncPlotStage(plot, now) {
+    if (plot.stage === STAGE.EMPTY || plot.stage === STAGE.READY) return;
+    const p = growthProgress(plot, now);
+    if (p >= 1) plot.stage = STAGE.READY;
+    else if (p >= 0.45) plot.stage = STAGE.SPROUT;
+    else plot.stage = STAGE.SEED;
+  }
+
+  function renderPlot(index, now) {
+    const plot = state.plots[index];
+    syncPlotStage(plot, now);
+
+    let btn = els.grid.children[index];
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "plot";
+      btn.setAttribute("role", "gridcell");
+      btn.addEventListener("click", () => onPlotClick(index));
+      els.grid.appendChild(btn);
+    }
+
+    btn.className = "plot " + plot.stage;
+    btn.innerHTML = "";
+
+    if (plot.stage === STAGE.EMPTY) {
+      btn.setAttribute("aria-label", "ช่องว่าง คลิกเพื่อปลูก");
+      return;
+    }
+
+    const crop = CROPS[plot.cropId];
+    const emoji =
+      plot.stage === STAGE.READY
+        ? crop.emoji
+        : STAGE_EMOJI[plot.stage];
+
+    const plant = document.createElement("span");
+    plant.className = "plant";
+    plant.setAttribute("aria-hidden", "true");
+    plant.textContent = emoji;
+    btn.appendChild(plant);
+
+    if (plot.stage !== STAGE.READY) {
+      const bar = document.createElement("div");
+      bar.className = "progress";
+      bar.setAttribute("aria-hidden", "true");
+      const fill = document.createElement("i");
+      fill.style.width = Math.round(growthProgress(plot, now) * 100) + "%";
+      bar.appendChild(fill);
+      btn.appendChild(bar);
+      btn.setAttribute(
+        "aria-label",
+        crop.name + " กำลังโต " + Math.round(growthProgress(plot, now) * 100) + " เปอร์เซ็นต์"
+      );
+    } else {
+      btn.setAttribute("aria-label", crop.name + " โตเต็มที่ คลิกเพื่อเก็บเกี่ยว");
+    }
+  }
+
+  function renderGrid(now) {
+    for (let i = 0; i < GRID_SIZE; i++) renderPlot(i, now || Date.now());
+  }
+
+  function updateHint() {
+    const crop = CROPS[state.selected];
+    els.hint.textContent =
+      "เลือกแล้ว: " + crop.emoji + " " + crop.name +
+      " (เมล็ด " + crop.seedCost + " ฿) — คลิกช่องดินว่างเพื่อปลูก";
+  }
+
+  function plantAt(index) {
+    const plot = state.plots[index];
+    if (plot.stage !== STAGE.EMPTY) return;
+
+    const crop = CROPS[state.selected];
+    if (!canAfford(crop.id)) {
+      toast("เงินไม่พอซื้อเมล็ด " + crop.name + "!", "bad");
+      return;
+    }
+
+    state.money -= crop.seedCost;
+    plot.stage = STAGE.SEED;
+    plot.cropId = crop.id;
+    plot.plantedAt = Date.now();
+
+    renderHUD();
+    renderSeeds();
+    renderPlot(index, Date.now());
+    toast("ปลูก " + crop.emoji + " " + crop.name + " แล้ว!");
+  }
+
+  function harvestAt(index) {
+    const plot = state.plots[index];
+    if (plot.stage !== STAGE.READY) return;
+
+    const crop = CROPS[plot.cropId];
+    state.money += crop.sellPrice;
+    state.harvested += 1;
+
+    plot.stage = STAGE.EMPTY;
+    plot.cropId = null;
+    plot.plantedAt = 0;
+
+    renderHUD();
+    renderSeeds();
+    renderPlot(index, Date.now());
+    toast("เก็บเกี่ยว +" + crop.sellPrice + " ฿ " + crop.emoji, "good");
+  }
+
+  function onPlotClick(index) {
+    const plot = state.plots[index];
+    if (plot.stage === STAGE.EMPTY) plantAt(index);
+    else if (plot.stage === STAGE.READY) harvestAt(index);
+    else toast("ยังไม่โตเต็มที่ รออีกนิดนะ!", "bad");
+  }
+
+  function tick() {
+    const now = Date.now();
+    renderGrid(now);
+    requestAnimationFrame(tick);
+  }
+
+  renderHUD();
+  renderSeeds();
+  renderGrid(Date.now());
+  updateHint();
+  requestAnimationFrame(tick);
+</script>
