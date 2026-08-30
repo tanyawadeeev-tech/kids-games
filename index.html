@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องเกมเด็ก</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #5BBAE4;
+    --grass: #7CB342;
+    --grass-deep: #558B2F;
+    --cream: #FFF9E6;
+    --card: #FFFFFF;
+    --ink: #3E2723;
+    --ink-soft: #6D4C41;
+    --arcade-bg: #1e1e24;
+    --arcade-neon: #39ff14;
+    --arcade-pink: #ff007f;
+    --shadow: 0 8px 24px rgba(62, 39, 35, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #9AD9F0 0%, transparent 55%),
+      linear-gradient(180deg, var(--sky) 0%, #A8E063 45%, var(--grass) 100%);
+    background-attachment: fixed;
+    padding: 24px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+  }
+
+  h1, h2, .logo { font-family: "Fredoka", "Nunito", system-ui, sans-serif; text-wrap: balance; }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(1.8rem, 6vw, 2.6rem);
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 3px 0 rgba(62, 39, 35, 0.2);
+    text-align: center;
+  }
+
+  .tagline {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 2px 0 rgba(62, 39, 35, 0.15);
+    text-align: center;
+    max-width: 34ch;
+  }
+
+  .games {
+    width: min(760px, 100%);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+
+  .game-card {
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .game-card:hover { transform: translateY(-5px); box-shadow: 0 14px 32px rgba(62, 39, 35, 0.2); }
+  .game-card:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+
+  .game-art {
+    height: 140px;
+    display: grid;
+    place-items: center;
+    font-size: 3.4rem;
+    letter-spacing: 6px;
+  }
+
+  .art-farm { background: linear-gradient(160deg, #9CCC65, var(--grass-deep)); }
+
+  .art-tetris {
+    background: var(--arcade-bg);
+    color: var(--arcade-neon);
+    font-family: monospace;
+    text-shadow: 0 0 12px rgba(57, 255, 20, 0.55);
+  }
+
+  .game-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+
+  .game-title { font-size: 1.3rem; font-weight: 700; }
+
+  .game-desc { font-size: 0.9rem; font-weight: 600; color: var(--ink-soft); line-height: 1.5; }
+
+  .game-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+  .tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 99px;
+    background: var(--cream);
+    color: var(--ink-soft);
+  }
+
+  .play-cue {
+    margin-top: 10px;
+    font-family: "Fredoka", sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--grass-deep);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .art-tetris + .game-body .play-cue { color: var(--arcade-pink); }
+
+  .footer-note {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: rgba(62, 39, 35, 0.55);
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .game-card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header style="display:flex; flex-direction:column; align-items:center; gap:10px;">
+  <div class="logo"><span>🎮</span> ห้องเกมเด็ก <span>🎮</span></div>
+  <p class="tagline">เลือกเกมที่อยากเล่น เปิดได้ทันที ไม่ต้องติดตั้งอะไรเลย</p>
+</header>
+
+<main class="games">
+  <a class="game-card" href="farming-game.html">
+    <div class="game-art art-farm" aria-hidden="true">🥕🍅🌽</div>
+    <div class="game-body">
+      <h2 class="game-title">สวนผักน้อย</h2>
+      <p class="game-desc">ซื้อเมล็ด ปลูกผัก รอให้โต แล้วเก็บเกี่ยวขายเป็นเงิน สะสมทุนไปปลูกผักแพงขึ้น</p>
+      <div class="game-tags">
+        <span class="tag">🌱 ปลูก-เก็บเกี่ยว</span>
+        <span class="tag">💰 ระบบเงิน</span>
+      </div>
+      <span class="play-cue">เล่นเลย →</span>
+    </div>
+  </a>
+
+  <a class="game-card" href="tetris-8bit.html">
+    <div class="game-art art-tetris" aria-hidden="true">▚▞▛</div>
+    <div class="game-body">
+      <h2 class="game-title">ตู้เกมส์เตตริส</h2>
+      <p class="game-desc">เตตริสสไตล์ตู้อาร์เคด 8-bit ต่อบล็อกให้เต็มแถวเพื่อเคลียร์ ยิ่งเลเวลสูงยิ่งเร็ว</p>
+      <div class="game-tags">
+        <span class="tag">🕹️ 8-bit</span>
+        <span class="tag">📱 เล่นบนมือถือได้</span>
+      </div>
+      <span class="play-cue">เล่นเลย →</span>
+    </div>
+  </a>
+</main>
+
+<p class="footer-note">ทำด้วย HTML + CSS + JavaScript ไฟล์เดียว ไม่มี backend</p>
+
+</body>
+</html>
