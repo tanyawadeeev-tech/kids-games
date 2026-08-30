@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เข้าห้องเกม</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky: #5BBAE4;
+    --grass: #7CB342;
+    --grass-deep: #558B2F;
+    --cream: #FFF9E6;
+    --card: #FFFFFF;
+    --ink: #3E2723;
+    --ink-soft: #6D4C41;
+    --good: #43A047;
+    --warn: #E53935;
+    --shadow: 0 8px 24px rgba(62, 39, 35, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Nunito", system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse 120% 60% at 50% -10%, #9AD9F0 0%, transparent 55%),
+      linear-gradient(180deg, var(--sky) 0%, #A8E063 45%, var(--grass) 100%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .login-panel {
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 40px;
+    width: min(380px, 100%);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .logo {
+    text-align: center;
+    font-family: "Fredoka", sans-serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--grass-deep);
+  }
+
+  .title {
+    text-align: center;
+    font-size: 1.35rem;
+    font-weight: 700;
+  }
+
+  .subtitle {
+    text-align: center;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.5;
+  }
+
+  .form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  input[type="password"] {
+    border: 3px solid var(--grass);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-family: "Nunito", sans-serif;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fafafa;
+    letter-spacing: 2px;
+  }
+
+  input[type="password"]:focus {
+    outline: none;
+    border-color: var(--grass-deep);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(124, 179, 66, 0.15);
+  }
+
+  .btn-submit {
+    background: linear-gradient(135deg, var(--grass) 0%, var(--grass-deep) 100%);
+    color: #fff;
+    border: none;
+    border-radius: 14px;
+    padding: 14px;
+    font-family: "Fredoka", sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(85, 139, 47, 0.4);
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+  }
+
+  .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 0 rgba(85, 139, 47, 0.4);
+  }
+
+  .btn-submit:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 rgba(85, 139, 47, 0.4);
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .error {
+    background: #FFEBEE;
+    border: 2px solid var(--warn);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--warn);
+    text-align: center;
+    display: none;
+  }
+
+  .error.show { display: block; }
+
+  .hint {
+    background: #E8F5E9;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 0.85rem;
+    color: var(--good);
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  .footer-note {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(62, 39, 35, 0.55);
+  }
+</style>
+</head>
+<body>
+
+<div class="login-panel">
+  <div class="logo">🎮</div>
+  <div>
+    <h1 class="title">ห้องเกมเด็ก</h1>
+    <p class="subtitle">ใส่รหัส 4 หลัก เพื่อเข้าเล่นเกม</p>
+  </div>
+
+  <form class="form" id="login-form">
+    <div>
+      <label for="key">รหัสผ่าน:</label>
+      <input
+        id="key"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+        required
+      >
+    </div>
+    <button type="submit" class="btn-submit" id="submit-btn">เข้าเล่น</button>
+  </form>
+
+  <div class="error" id="error-msg"></div>
+
+  <div class="hint">
+    💡 รหัส: <code style="font-family:monospace; font-weight:800;">1234</code>
+  </div>
+
+  <p class="footer-note">โปรแกรมจำรหัสไว้ 7 วันบน device นี้</p>
+</div>
+
+<script>
+  const CORRECT_PIN = "1234";
+  const AUTH_KEY = "kids_games_auth";
+  const AUTH_EXPIRY = "kids_games_expiry";
+
+  const form = document.getElementById("login-form");
+  const keyInput = document.getElementById("key");
+  const errorMsg = document.getElementById("error-msg");
+  const submitBtn = document.getElementById("submit-btn");
+
+  // ตรวจ auth เดิมก่อนเปิดหน้า login
+  function checkExistingAuth() {
+    const stored = localStorage.getItem(AUTH_KEY);
+    const expiry = localStorage.getItem(AUTH_EXPIRY);
+
+    if (stored === "true" && expiry && Date.now() < parseInt(expiry)) {
+      // ยังไม่หมดอายุ ไปหน้า lobby
+      window.location.href = "index.html";
+    }
+  }
+
+  function setAuthToken() {
+    localStorage.setItem(AUTH_KEY, "true");
+    // หมดอายุใน 7 วัน
+    const expiry = Date.now() + (7 * 24 * 60 * 60 * 1000);
+    localStorage.setItem(AUTH_EXPIRY, expiry.toString());
+  }
+
+  function showError(msg) {
+    errorMsg.textContent = msg;
+    errorMsg.classList.add("show");
+    setTimeout(() => errorMsg.classList.remove("show"), 2500);
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const pin = keyInput.value.trim();
+
+    if (pin.length !== 4) {
+      showError("รหัสต้อง 4 หลัก");
+      return;
+    }
+
+    if (pin === CORRECT_PIN) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "✓ เข้าสำเร็จ...";
+      setAuthToken();
+      setTimeout(() => {
+        window.location.href = "index.html";
+      }, 400);
+    } else {
+      keyInput.value = "";
+      keyInput.focus();
+      showError("รหัสผิด ลองใหม่");
+      keyInput.style.borderColor = "var(--warn)";
+      setTimeout(() => {
+        keyInput.style.borderColor = "var(--grass)";
+      }, 600);
+    }
+  });
+
+  keyInput.focus();
+  checkExistingAuth();
+</script>
+
+</body>
+</html>

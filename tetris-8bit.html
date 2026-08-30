@@ -1,4 +1,14 @@
 <title>ตู้เกมส์เตตริส</title>
+<script>
+  const AUTH_KEY = "kids_games_auth";
+  const AUTH_EXPIRY = "kids_games_expiry";
+  const stored = localStorage.getItem(AUTH_KEY);
+  const expiry = localStorage.getItem(AUTH_EXPIRY);
+
+  if (stored !== "true" || !expiry || Date.now() >= parseInt(expiry)) {
+    window.location.href = "login.html";
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
